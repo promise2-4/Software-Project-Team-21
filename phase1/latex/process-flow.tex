@@ -1,0 +1,48 @@
+\begin{LTR}
+\begin{tikzpicture}[
+    >=Stealth, scale=1.15, transform shape,
+    stage/.style={draw=black!70, rounded corners=3pt, align=center,
+      minimum width=5.1cm, minimum height=.68cm, inner sep=4pt, font=\normalsize},
+    gate/.style={stage, draw=MidnightBlue, fill=Blue!7, font=\normalsize\bfseries},
+    aside/.style={stage, draw=black!50, fill=black!4, minimum width=5.05cm,
+      minimum height=1.02cm, font=\small},
+    labeltext/.style={font=\footnotesize, inner sep=2pt},
+    pathflow/.style={->, semithick, draw=black!80},
+    returnflow/.style={pathflow, draw=black!62}
+  ]
+  \node[stage] (talk) at (0,0) {\rl{ارتباط و جمع‌بندی بازخورد}};
+  \node[gate] (scope) at (0,-1.15) {\rl{گیت ۱ ـ بررسی مجوز تغییر دامنه}};
+  \node[stage] (plan) at (0,-2.30) {\rl{برنامه‌ریزی افزایش یک‌هفته‌ای}};
+  \node[stage] (model) at (0,-3.45) {\rl{مدل‌سازی مسیر خرابی اضطراری}};
+  \node[stage] (build) at (0,-4.60) {\rl{ساخت و اجرای آزمون}};
+  \node[gate] (accept) at (0,-5.75) {\rl{گیت ۲ ـ پذیرش و بررسی شاهد پیامک}};
+  \node[stage] (demo) at (0,-6.90) {\rl{نمایش کوتاه و ثبت بازخورد}};
+  \node[stage] (when) at (0,-8.05) {\rl{نوبت انتشار نسخه است؟}};
+  \node[gate] (ready) at (0,-9.45) {\rl{گیت ۳ ـ بررسی آمادگی انتشار}};
+  \node[stage] (release) at (0,-10.60) {\rl{انتشار در شروع ترم و پایش}};
+
+  \node[aside] (pending) at (-7.15,-1.15)
+    {\rl{تغییر در انتظار امضا می‌ماند.}\\\rl{برنامه‌ریزی با دامنه‌ی مصوب ادامه دارد.}};
+  \node[aside] (repair) at (-7.15,-5.75)
+    {\rl{اصلاح طرح یا ساخت}\\\rl{سپس اجرای دوباره‌ی آزمون}};
+  \node[aside] (repeat) at (-7.15,-8.05)
+    {\rl{شروع تکرار بعد}\\\rl{بازگشت به ارتباط و جمع‌بندی بازخورد}};
+  \node[aside] (block) at (-7.15,-9.45)
+    {\rl{رفع مانع و بازبینی دامنه‌ی فرعی}\\\rl{بازگشت به برنامه‌ریزی}};
+
+  \draw[pathflow] (talk) -- (scope);
+  \draw[pathflow] (scope) -- node[labeltext,right=1mm]{\rl{دامنه‌ی مصوب}} (plan);
+  \draw[pathflow] (plan) -- (model);
+  \draw[pathflow] (model) -- (build);
+  \draw[pathflow] (build) -- (accept);
+  \draw[pathflow] (accept) -- node[labeltext,right=1mm]{\rl{پذیرفته شد}} (demo);
+  \draw[pathflow] (demo) -- (when);
+  \draw[pathflow] (when) -- node[labeltext,right=1mm]{\rl{بله}} (ready);
+  \draw[pathflow] (ready) -- node[labeltext,right=1mm]{\rl{آماده است}} (release);
+
+  \draw[returnflow] (scope.west) -- node[labeltext,above]{\rl{بدون مجوز}} (pending.east);
+  \draw[returnflow] (accept.west) -- node[labeltext,above]{\rl{رد شد}} (repair.east);
+  \draw[returnflow] (when.west) -- node[labeltext,above]{\rl{هنوز نه}} (repeat.east);
+  \draw[returnflow] (ready.west) -- node[labeltext,above]{\rl{آماده نیست}} (block.east);
+\end{tikzpicture}
+\end{LTR}
