@@ -1,0 +1,26 @@
+story_id,stakeholder,transcript_file,line
+US-01,مدیر خوابگاه,transcripts/customer.md,035
+US-01,دانشجوی ساکن,transcripts/resident.md,036
+US-02,card,,
+US-02,مدیر خوابگاه,transcripts/customer.md,037
+US-02,مدیر خوابگاه,transcripts/customer.md,043
+US-02,تعمیرکار,transcripts/repairman.md,046
+US-03,card,,
+US-03,تعمیرکار,transcripts/repairman.md,036
+US-04,مدیر خوابگاه,transcripts/customer.md,047
+US-04,تعمیرکار,transcripts/repairman.md,052
+US-05,مدیر خوابگاه,transcripts/customer.md,049
+US-05,دانشجوی ساکن,transcripts/resident.md,038
+US-05,دانشجوی ساکن,transcripts/resident.md,040
+US-05,دانشجوی ساکن,transcripts/resident.md,050
+US-05,تعمیرکار,transcripts/repairman.md,048
+US-06,دانشجوی ساکن,transcripts/resident.md,036
+US-06,دانشجوی ساکن,transcripts/resident.md,042
+US-06,دانشجوی ساکن,transcripts/resident.md,044
+US-06,دانشجوی ساکن,transcripts/resident.md,046
+US-07,تعمیرکار,transcripts/repairman.md,040
+US-08,مدیر خوابگاه,transcripts/customer.md,037
+US-08,مدیر خوابگاه,transcripts/customer.md,045
+US-08,تعمیرکار,transcripts/repairman.md,044
+US-09,مدیر خوابگاه,transcripts/customer.md,039
+US-09,مدیر خوابگاه,transcripts/customer.md,041
